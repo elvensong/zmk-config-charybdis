@@ -27,12 +27,6 @@
     continue-list = <UNDERSCORE MINUS BACKSPACE DELETE>;
 };
 
-// Mouse keys: slow start for precise nudges, ramps to full speed when held
-&mmv {
-    time-to-max-speed-ms = <600>;
-    acceleration-exponent = <2>;
-};
-
 / {
     combos {
         compatible = "zmk,combos";
@@ -117,8 +111,8 @@
         Mouse {
             bindings = <
 &trans  &trans  &trans          &trans           &trans             &trans          &trans      &trans          &trans          &trans           &trans           &trans
-&trans  &trans  &kp K_COPY      &mmv MOVE_UP     &kp K_PASTE        &trans          &trans      &mkp LCLK       &mkp MCLK       &mkp RCLK        &trans           &trans
-&trans  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT    &trans          &trans      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP     &msc SCRL_RIGHT  &trans
+&trans  &trans  &kp K_COPY      &mmv MOVE_UP     &kp K_PASTE        &trans          &trans      &trans          &trans          &trans           &trans           &trans
+&trans  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT    &trans          &trans      &kp RSHIFT      &kp RCTRL       &kp RALT         &kp RGUI         &trans
 &trans  &trans  &trans          &trans           &trans             &trans          &trans      &trans          &trans          &trans           &trans           &trans
                                 &kp K_CUT        &kp K_PASTE        &kp K_COPY      &trans      &trans
                                                  &mkp LCLK          &mkp RCLK       &trans
