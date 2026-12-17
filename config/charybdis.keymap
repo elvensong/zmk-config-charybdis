@@ -91,6 +91,36 @@
                 bindings = <&kp>, <&kp>;
 		};
 
+        // Shift variants of mtl/mtr, so Shift works mid-word while typing fast ("aVar"):
+        // - no prior-idle/global-quick-tap (those force a tap right after another key)
+        // - short tapping-term: held this long = Shift, even if released before the letter.
+        //   Tune: stray capitals -> raise; still "ahvar" -> lower.
+        // - retro-tap: held alone and released still types the letter
+        // - no hold-trigger-on-release: in ZMK v0.3 it counts the release of the *previous*
+        //   letter, forcing a tap after a same-hand letter ("nV"). The other home-row mods
+        //   are in the trigger list instead, so Shift+Ctrl etc. still combine.
+        mtl_shift: home_row_shift_left {
+                compatible = "zmk,behavior-hold-tap";
+                #binding-cells = <2>;
+                tapping-term-ms = <160>;
+                quick-tap-ms = <175>;
+                flavor = "balanced";
+                hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 25 26 27 30 31 32 33 34 35 42 43 44 45 46 47 48 49 50 51 52>;
+                retro-tap;
+                bindings = <&kp>, <&kp>;
+        };
+
+        mtr_shift: home_row_shift_right {
+                compatible = "zmk,behavior-hold-tap";
+                #binding-cells = <2>;
+                tapping-term-ms = <140>;
+                quick-tap-ms = <175>;
+                flavor = "balanced";
+                hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 32 33 34 36 37 38 39 40 41 47 48 49 50 51 52>;
+                retro-tap;
+                bindings = <&kp>, <&kp>;
+        };
+
         caps_dance: tap_dance_0 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -106,7 +136,7 @@
             bindings = <
 &kp TAB     &kp N1       &kp N2       &kp N3        &kp N4         &kp N5       &kp N6          &kp N7           &kp N8        &kp N9           &kp N0            &kp EQUAL
 &gresc      &kp Q        &kp W        &kp F         &kp P          &kp B        &kp E           &kp I            &kp U         &kp Y            &kp SINGLE_QUOTE  &kp MINUS
-&kp SLASH   &mtl LGUI A  &mtl LALT R  &mtl LCTRL S  &mtl LSHIFT T  &kp G        &kp M           &mtr RSHIFT H    &mtr RCTRL J  &mtr RALT K      &mtr LGUI L       &kp SEMI
+&kp SLASH   &mtl LGUI A  &mtl LALT R  &mtl LCTRL S  &mtl_shift LSHIFT T  &kp G        &kp M           &mtr_shift RSHIFT H    &mtr RCTRL J  &mtr RALT K      &mtr LGUI L       &kp SEMI
 &sk LSHIFT  &kp Z        &kp X        &kp C         &kp D          &kp V        &kp O           &kp N            &kp COMMA     &kp DOT          &kp BACKSLASH     &kp PRINTSCREEN
                                       &kp LGUI      &lt 1 SPACE    &lt 3 TAB    &lt 5 DELETE    &lt 4 BACKSPACE
                                                     &mkp LCLK      &mkp RCLK    &lt 2 ENTER
