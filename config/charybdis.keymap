@@ -102,13 +102,13 @@
                 bindings = <&kp>, <&kp>;
 		};
 
-        // Shift variants of mtl/mtr: shorter tapping term (200 ms), shorter prior-idle
+        // Shift variants of mtl/mtr: shorter tapping term (170 ms), shorter prior-idle
         // (100 ms), and retro-tap (held alone and released still types the letter).
         //   Tune prior-idle: rolls give Shift -> raise; Shift after a pause ignored -> lower.
         mtl_shift: home_row_shift_left {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
-                tapping-term-ms = <200>;
+                tapping-term-ms = <170>;
                 quick-tap-ms = <175>;
                 require-prior-idle-ms = <100>;
                 flavor = "hold-preferred";
@@ -120,7 +120,7 @@
         mtr_shift: home_row_shift_right {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
-                tapping-term-ms = <200>;
+                tapping-term-ms = <170>;
                 quick-tap-ms = <175>;
                 require-prior-idle-ms = <100>;
                 flavor = "balanced";
