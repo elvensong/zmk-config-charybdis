@@ -53,6 +53,12 @@
             bindings = <&kp ESC>;
             require-prior-idle-ms=<150>;
         };
+
+        combo_mclk {
+            timeout-ms = <50>;
+            key-positions = <53 54>;   // LCLK + RCLK
+            bindings = <&mkp MCLK>;
+        };
     };
 
     behaviors {
@@ -92,20 +98,23 @@
 		};
 
         // Shift variants of mtl/mtr, so Shift works mid-word while typing fast ("aVar"):
-        // - no prior-idle/global-quick-tap (those force a tap right after another key)
-        // - short tapping-term: held this long = Shift, even if released before the letter.
-        //   Tune: stray capitals -> raise; still "ahvar" -> lower.
+        // - hold-trigger-key-positions = opposite hand only (thumbs: left 48-52, right 53-55).
+        //   Same-hand key pressed while T/H is down -> T/H is a tap at once (same-hand rolls).
+        // - hold-preferred: opposite-hand key pressed while T/H is down -> Shift at once.
+        // - prior-idle 100 ms: T/H pressed this soon after another key is always a tap,
+        //   so cross-hand rolls ("the", "ht") in a fast word don't capitalise.
+        //   Tune: rolls still give Shift -> raise; mid-word Shift ignored -> lower.
+        // - tapping-term: held this long alone = Shift (same-hand combos like Shift+Ctrl:
+        //   hold T/H first, then the other mod).
         // - retro-tap: held alone and released still types the letter
-        // - no hold-trigger-on-release: in ZMK v0.3 it counts the release of the *previous*
-        //   letter, forcing a tap after a same-hand letter ("nV"). The other home-row mods
-        //   are in the trigger list instead, so Shift+Ctrl etc. still combine.
         mtl_shift: home_row_shift_left {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
-                tapping-term-ms = <160>;
+                tapping-term-ms = <200>;
                 quick-tap-ms = <175>;
-                flavor = "balanced";
-                hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 25 26 27 30 31 32 33 34 35 42 43 44 45 46 47 48 49 50 51 52 53 54 55>;
+                require-prior-idle-ms = <100>;
+                flavor = "hold-preferred";
+                hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47 53 54 55>;
                 retro-tap;
                 bindings = <&kp>, <&kp>;
         };
@@ -113,10 +122,11 @@
         mtr_shift: home_row_shift_right {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
-                tapping-term-ms = <140>;
+                tapping-term-ms = <200>;
                 quick-tap-ms = <175>;
-                flavor = "balanced";
-                hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 32 33 34 36 37 38 39 40 41 47 48 49 50 51 52 53 54>;
+                require-prior-idle-ms = <100>;
+                flavor = "hold-preferred";
+                hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 48 49 50 51 52>;
                 retro-tap;
                 bindings = <&kp>, <&kp>;
         };
