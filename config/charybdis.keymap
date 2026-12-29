@@ -15,7 +15,7 @@
 &lt {
     quick-tap-ms = <175>;
     global-quick-tap;
-    flavor = "balanced";
+    flavor = "hold-preferred";
     tapping-term-ms = <200>;
     require-prior-idle-ms=<150>;
 };
@@ -59,6 +59,15 @@
             key-positions = <53 54>;   // LCLK + RCLK
             bindings = <&mkp MCLK>;
         };
+
+        // Hold T + Enter = Shift+Enter at once (hold-preferred for this pair only:
+        // ZMK has one flavor per hold-tap, so T's other keys stay balanced).
+        combo_shift_enter {
+            timeout-ms = <220>;        // = home-row tapping term
+            key-positions = <28 55>;   // T + Enter
+            bindings = <&kp LS(ENTER)>;
+            require-prior-idle-ms = <150>;
+        };
     };
 
     behaviors {
@@ -71,62 +80,31 @@
         };
 
         
-        // Home-row mods. Trigger positions = other home-row mods (25-28, 31-34) + thumbs
-        // (48-52 left, 53-55 right). All hold-preferred:
-        // - other letter/char key pressed while a mod is down -> the mod types its letter.
-        //   The last mod before a letter must be held past tapping-term first.
-        // - another home-row mod or a thumb key pressed -> hold at once.
-        //   Ctrl+Shift+C = hold J, press H, wait 170 ms, press C.
 		mtl: home_row_mod_left {
 				compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
-				tapping-term-ms = <280>;
+				tapping-term-ms = <220>;
 				quick-tap-ms = <175>;
 				global-quick-tap;
-				flavor = "hold-preferred";
+				flavor = "balanced";
 				require-prior-idle-ms=<150>;
-				hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
+				hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47 48 49 50 51 52>;
+				hold-trigger-on-release;
                 bindings = <&kp>, <&kp>;
 		};
         
 		mtr: home_row_mod_right {
 				compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
-				tapping-term-ms = <280>;
+				tapping-term-ms = <220>;
 				quick-tap-ms = <175>;
 				global-quick-tap;
-				flavor = "hold-preferred";
+				flavor = "balanced";
 				require-prior-idle-ms=<150>;
-				hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
+				hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41  47 48 49 50 51 52>;
+				hold-trigger-on-release;
                 bindings = <&kp>, <&kp>;
 		};
-
-        // Shift variants of mtl/mtr: shorter tapping term (170 ms), shorter prior-idle
-        // (100 ms), and retro-tap (held alone and released still types the letter).
-        //   Tune prior-idle: rolls give Shift -> raise; Shift after a pause ignored -> lower.
-        mtl_shift: home_row_shift_left {
-                compatible = "zmk,behavior-hold-tap";
-                #binding-cells = <2>;
-                tapping-term-ms = <170>;
-                quick-tap-ms = <175>;
-                require-prior-idle-ms = <100>;
-                flavor = "hold-preferred";
-                hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
-                retro-tap;
-                bindings = <&kp>, <&kp>;
-        };
-
-        mtr_shift: home_row_shift_right {
-                compatible = "zmk,behavior-hold-tap";
-                #binding-cells = <2>;
-                tapping-term-ms = <170>;
-                quick-tap-ms = <175>;
-                require-prior-idle-ms = <100>;
-                flavor = "hold-preferred";
-                hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
-                retro-tap;
-                bindings = <&kp>, <&kp>;
-        };
 
         caps_dance: tap_dance_0 {
             compatible = "zmk,behavior-tap-dance";
@@ -143,7 +121,7 @@
             bindings = <
 &kp TAB     &kp N1       &kp N2       &kp N3        &kp N4         &kp N5       &kp N6          &kp N7           &kp N8        &kp N9           &kp N0            &kp EQUAL
 &gresc      &kp Q        &kp W        &kp F         &kp P          &kp B        &kp E           &kp I            &kp U         &kp Y            &kp SINGLE_QUOTE  &kp MINUS
-&kp SLASH   &mtl LGUI A  &mtl LALT R  &mtl LCTRL S  &mtl_shift LSHIFT T  &kp G        &kp M           &mtr_shift RSHIFT H    &mtr RCTRL J  &mtr RALT K      &mtr LGUI L       &kp SEMI
+&kp SLASH   &mtl LGUI A  &mtl LALT R  &mtl LCTRL S  &mtl LSHIFT T  &kp G        &kp M           &mtr RSHIFT H    &mtr RCTRL J  &mtr RALT K      &mtr LGUI L       &kp SEMI
 &sk LSHIFT  &kp Z        &kp X        &kp C         &kp D          &kp V        &kp O           &kp N            &kp COMMA     &kp DOT          &kp BACKSLASH     &kp PRINTSCREEN
                                       &kp LGUI      &lt 1 SPACE    &lt 3 TAB    &lt 5 DELETE    &lt 4 BACKSPACE
                                                     &mkp LCLK      &mkp RCLK    &lt 2 ENTER
