@@ -71,13 +71,12 @@
         };
 
         
-        // Home-row mods. Trigger positions = thumbs only (48-52 left, 53-55 right):
-        // - any letter/char key pressed while a mod is down -> the mod types its letter.
-        //   For a mod + letter, hold the mod past tapping-term first, then press the letter.
-        // - left mods (A R S T) + a thumb key -> hold at once (hold-preferred): Ctrl+Space,
-        //   Shift+Tab, Ctrl+click...
-        // - right mods (H J K L) + a thumb key -> hold only if the thumb key is tapped
-        //   while the mod is still down (balanced).
+        // Home-row mods. Trigger positions = other home-row mods (25-28, 31-34) + thumbs
+        // (48-52 left, 53-55 right). All hold-preferred:
+        // - other letter/char key pressed while a mod is down -> the mod types its letter.
+        //   The last mod before a letter must be held past tapping-term first.
+        // - another home-row mod or a thumb key pressed -> hold at once.
+        //   Ctrl+Shift+C = hold J, press H, wait 170 ms, press C.
 		mtl: home_row_mod_left {
 				compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
@@ -86,7 +85,7 @@
 				global-quick-tap;
 				flavor = "hold-preferred";
 				require-prior-idle-ms=<150>;
-				hold-trigger-key-positions = <48 49 50 51 52 53 54 55>;
+				hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
                 bindings = <&kp>, <&kp>;
 		};
         
@@ -96,9 +95,9 @@
 				tapping-term-ms = <280>;
 				quick-tap-ms = <175>;
 				global-quick-tap;
-				flavor = "balanced";
+				flavor = "hold-preferred";
 				require-prior-idle-ms=<150>;
-				hold-trigger-key-positions = <48 49 50 51 52 53 54 55>;
+				hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
                 bindings = <&kp>, <&kp>;
 		};
 
@@ -112,7 +111,7 @@
                 quick-tap-ms = <175>;
                 require-prior-idle-ms = <100>;
                 flavor = "hold-preferred";
-                hold-trigger-key-positions = <48 49 50 51 52 53 54 55>;
+                hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
                 retro-tap;
                 bindings = <&kp>, <&kp>;
         };
@@ -123,8 +122,8 @@
                 tapping-term-ms = <170>;
                 quick-tap-ms = <175>;
                 require-prior-idle-ms = <100>;
-                flavor = "balanced";
-                hold-trigger-key-positions = <48 49 50 51 52 53 54 55>;
+                flavor = "hold-preferred";
+                hold-trigger-key-positions = <25 26 27 28 31 32 33 34 48 49 50 51 52 53 54 55>;
                 retro-tap;
                 bindings = <&kp>, <&kp>;
         };
